@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación de Cumpleaños - Iara Vergara</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- ESTILOS GENERALES Y RESET --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #e3edf7; 
+            color: #3a5e7c;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL DE LA TARJETA --- */
+        .tarjeta-cumple {
+            position: relative; 
+            width: 100%;
+            max-width: 450px;
+            height: 720px; /* Incrementado ligeramente para dar espacio al nuevo botón */
+            background: linear-gradient(135deg, #b0d4f1 0%, #e0f0fd 50%, #8cbce4 100%);
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(140, 180, 210, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* --- MARCO INTERNO BLANCO --- */
+        .marco-interno {
+            background-color: rgba(255, 255, 255, 0.93); 
+            color: #2b4c68;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            padding: 30px 20px 25px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            z-index: 2; 
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* --- TEXTOS Y DETALLES --- */
+        .festejemos {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #5d82a6;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* Contenedor relativo para el gran "18" super gigante de fondo */
+        .edad-container {
+            position: relative;
+            width: 100%;
+            height: 140px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .numero-fondo {
+            position: absolute;
+            font-size: 13rem; 
+            font-weight: 900;
+            color: rgba(140, 188, 228, 0.18); 
+            z-index: 1;
+            user-select: none;
+            font-family: 'Arial Black', sans-serif;
+            letter-spacing: -5px;
+        }
+
+        .mi-cumple {
+            font-family: 'Georgia', cursive, serif;
+            font-size: 2.8rem;
+            font-style: italic;
+            font-weight: 500;
+            color: #203e59;
+            z-index: 2;
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+        }
+
+        /* Nombre de Iara */
+        .firma-nombre {
+            font-family: 'Georgia', cursive, serif;
+            font-size: 2.4rem;
+            font-style: italic;
+            color: #203e59;
+            margin: 5px 0;
+        }
+
+        .detalles-tematica {
+            margin: 5px 0;
+        }
+
+        .detalles-tematica p {
+            font-size: 1.15rem;
+            margin: 4px 0;
+            color: #436b8f;
+        }
+
+        /* --- SECCIÓN FECHA Y HORA --- */
+        .info-evento {
+            display: flex;
+            width: 100%;
+            border-top: 1.5px solid #b8d5ee;
+            border-bottom: 1.5px solid #b8d5ee;
+            padding: 14px 0;
+            margin: 5px 0;
+        }
+
+        .columna {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .columna-izq {
+            border-right: 1.5px solid #b8d5ee;
+        }
+
+        .fecha {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #34597b;
+        }
+
+        .hora {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #203e59;
+        }
+
+        /* --- NUEVO BOTÓN DE FORMULARIO / CONFIRMACIÓN --- */
+        .btn-formulario {
+            background: linear-gradient(135deg, #7cb3dd 0%, #5b99cc 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(91, 153, 204, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 0 5px 0;
+            z-index: 5;
+        }
+
+        .btn-formulario:hover {
+            background: linear-gradient(135deg, #5b99cc 0%, #4282b5 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(91, 153, 204, 0.6);
+        }
+
+        .btn-formulario i {
+            font-size: 1.1rem;
+        }
+
+        /* --- DIRECCIÓN CON ICONO GPS --- */
+        .ubicacion {
+            font-size: 0.95rem;
+            color: #4a7399;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .ubicacion:hover {
+            color: #1b354d;
+            transform: scale(1.02);
+        }
+
+        .ubicacion i {
+            color: #e04f5f; 
+            margin-right: 5px;
+        }
+
+        /* --- ELEMENTOS DECORATIVOS (ABSOLUTOS) --- */
+        .decoracion {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 10%, #b8defc 60%, #528cb9 100%);
+            box-shadow: inset 0 0 12px rgba(255,255,255,0.9), 0 6px 20px rgba(100,140,180,0.3);
+            z-index: 3;
+        }
+
+        .disco-top {
+            width: 95px;
+            height: 95px;
+            top: -15px;
+            right: -15px;
+        }
+
+        .disco-bottom {
+            width: 115px;
+            height: 115px;
+            bottom: -20px;
+            left: -20px;
+        }
+
+        /* Capa de muchas estrellas */
+        .estrella {
+            position: absolute;
+            color: #fff;
+            text-shadow: 0 0 8px rgba(130,190,255,0.9);
+            z-index: 3;
+            user-select: none;
+        }
+        
+        .e1  { top: 20px; left: 20px; font-size: 1.6rem; color: #e0f0fd; }
+        .e2  { bottom: 140px; left: 15px; font-size: 1.1rem; color: #b8defc; }
+        .e3  { bottom: 40px; right: 20px; font-size: 1.5rem; color: #e0f0fd; }
+        .e4  { top: 110px; left: 35px; font-size: 1.2rem; color: #8cbce4; }
+        .e5  { top: 130px; right: 40px; font-size: 1.4rem; color: #b0d4f1; }
+        .e6  { top: 260px; left: 20px; font-size: 1.1rem; color: #a2cbee; }
+        .e7  { top: 240px; right: 25px; font-size: 1.5rem; color: #b8defc; }
+        .e8  { bottom: 250px; left: 40px; font-size: 1.3rem; color: #8cbce4; }
+        .e9  { bottom: 280px; right: 30px; font-size: 1rem; color: #b0d4f1; }
+        .e10 { bottom: 100px; right: 45px; font-size: 1.4rem; color: #e0f0fd; }
+
+        /* --- DISEÑO RESPONSIVE --- */
+        @media (max-height: 740px) {
+            .tarjeta-cumple {
+                height: 95vh;
+                min-height: 610px;
+            }
+            .edad-container { height: 110px; }
+            .numero-fondo { font-size: 9.5rem; }
+            .mi-cumple { font-size: 2.2rem; }
+            .firma-nombre { font-size: 2rem; }
+            .btn-formulario { padding: 10px 20px; font-size: 0.95rem; }
+        }
+
+        @media (max-width: 400px) {
+            .tarjeta-cumple { padding: 15px; }
+            .marco-interno { padding: 20px 12px; }
+            .numero-fondo { font-size: 8.5rem; }
+            .disco-top { width: 75px; height: 75px; }
+            .disco-bottom { width: 90px; height: 90px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta-cumple">
+        <div class="decoracion disco-top"></div>
+        <div class="decoracion disco-bottom"></div>
+        
+        <div class="estrella e1">✦</div>
+        <div class="estrella e2">★</div>
+        <div class="estrella e3">✦</div>
+        <div class="estrella e4">★</div>
+        <div class="estrella e5">✦</div>
+        <div class="estrella e6">✦</div>
+        <div class="estrella e7">★</div>
+        <div class="estrella e8">✦</div>
+        <div class="estrella e9">★</div>
+        <div class="estrella e10">✦</div>
+
+        <div class="marco-interno">
+            
+            <div class="festejemos">Festejemos</div>
+
+            <div class="edad-container">
+                <div class="numero-fondo">18</div>
+                <div class="mi-cumple">mi cumple</div>
+            </div>
+
+            <div class="firma-nombre">
+                Iara Vergara
+            </div>
+
+            <div class="info-evento">
+                <div class="columna columna-izq">
+                    <div class="fecha">Martes 3</div>
+                    <div class="fecha">Noviembre</div>
+                </div>
+                <div class="columna">
+                    <div class="hora">22:00 - 04:00</div>
+                </div>
+            </div>
+
+            <a href="https://forms.gle/EfDWFnK6RzUUWgXu9" target="_blank" class="btn-formulario">
+                <i class="fa-regular fa-calendar-check"></i> Confirmar Asistencia
+            </a>
+
+            <div class="ubicacion" id="btnUbicacion">
+                <i class="fa-solid fa-location-dot"></i> Alberdi y Macias 3890
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const botonUbicacion = document.getElementById('btnUbicacion');
+
+        botonUbicacion.addEventListener('click', () => {
+            const direccion = "Alberdi y Macias 3890";
+            const urlMaps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(direccion);
+            window.open(urlMaps, '_blank');
+        });
+    </script>
+</body>
+</html>
